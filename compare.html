@@ -52,4 +52,149 @@ document.getElementById("copy-wechat").addEventListener("click", async()=>{
   try{await navigator.clipboard.writeText("AIPMAndy");status.textContent="已复制";}catch{status.textContent="复制失败，请手动选择 AIPMAndy";}
 });
 </script>
+<script>
+// Keep the original exercises and storage formats. Localize controls, never free text entered by readers.
+(() => {
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang');
+  if (!lang) {
+    try { lang = localStorage.getItem('freekit.career.language'); } catch {}
+  }
+  if (lang ? lang !== 'en' : /^zh/i.test(navigator.language)) return;
+  document.documentElement.lang='en';
+  document.title = "Break-even comparison · Andy";
+  const terms = {
+    "站点导航": "Navigation",
+    "返回50项任务": "Back to 50 tasks",
+    "10章免费教程": "Ten chapters (Chinese)",
+    "公开来源证据": "Sources",
+    "124页PDF": "PDF · 124 pages",
+    "咨询服务": "Consulting",
+    "OFFER DECISION LAB · 免费且无需登录": "OFFER DECISION LAB · NO SIGN-IN",
+    "跳槽到底多赚多少钱？": "When will a move pay off?",
+    "不要只比“涨薪百分比”。把": "Compare ",
+    "空窗损失、异地成本、保证收入、一次性支出": "lost pay, relocation costs, guaranteed cash and one-off expenses",
+    "放在同一口径。工具只做税前现金算术，不判断你应不应该跳。": " on the same basis. This is a pre-tax calculation. The decision is yours.",
+    "🔒 输入只在本机运行，不发送网络请求、不本地留存。金额均为人民币；不填写真实姓名、公司名称或合同原文。": "Values stay on this page and are not saved. Use CNY. Leave out personal and employer names and contract text.",
+    "01 / 输入书面确认的金额": "01 / Use confirmed amounts",
+    "现岗位保证年度现金（元）": "Current guaranteed annual pay (CNY)",
+    "只计确定支付的工资和补贴；不含浮动奖金": "Include fixed pay and guaranteed allowances only.",
+    "填写实际金额": "Annual amount",
+    "新岗位保证年度现金（元）": "New guaranteed annual pay (CNY)",
+    "含确定支付的年度固定现金；不含期权/估算奖金": "Exclude options and estimated bonuses.",
+    "填写书面Offer金额": "Written annual offer",
+    "预计失去固定收入的空窗月数": "Months without income",
+    "0–12 个完整月，默认 0；仅做简化比较": "Enter a whole number from 0 to 12.",
+    "新岗位每年额外支出（元）": "Additional annual costs (CNY)",
+    "相对于现岗位新增的通勤、住房等支出": "Include increases in commuting, housing and other recurring costs.",
+    "一次性跳槽支出（元）": "One-off costs (CNY)",
+    "搬家、未补偿培训费等；仅计自己确定承担部分": "Include only expenses you expect to cover yourself.",
+    "确认可兑现的签约金（元）": "Confirmed signing bonus (CNY)",
+    "有返还或服务期限制时请勿直接当作无风险收入": "Check repayment and service conditions before including it.",
+    "导出本机TXT计算记录": "Download estimate (TXT)",
+    "改动输入后实时重算；无示例收入默认值。": "Changes update the estimate immediately.",
+    "请填写两份确定的年度现金金额。": "Enter both annual amounts.",
+    "02 / 算法、假设与反证": "02 / How to read the estimate",
+    "持续年度现金差额 = 新年度保证现金 − 现年度保证现金 − 新增年度成本。": "Annual change = new guaranteed pay − current guaranteed pay − extra annual costs.",
+    "首12个月净差额 = (新年度现金 − 新增年度成本) × (12 − 空窗月数) ÷ 12 − 现年度现金 + 可兑现签约金 − 一次性支出。": "First 12 months = (new pay − extra annual costs) × (12 − gap months) ÷ 12 − current pay + signing bonus − one-off costs.",
+    "回本周期 = 向上取整[(空窗期间放弃的现岗位现金 + 一次性支出 − 已确认签约金) ÷ 入职后每月持续增量]。分母非正且仍有待回收成本，则显示无法回本。": "Months to break even = (pay lost in the gap + one-off costs − signing bonus) ÷ monthly increase, rounded up. If the increase is zero or negative, a remaining cost cannot be recovered this way.",
+    "模型将年度现金平均分成12个月，仅适用于简化的“现在留任”与“现在离开后入职”比较；不包含收入税、个税专项扣除、奖金归属、股票流动性、社保、竞业限制、失业保险及行业行情。签约金延期支付或可能被追回时，请将其填0并另行分析。任何案例均为用户自己填入的假设，不是平台验证过的真实Offer。": "The model spreads annual pay evenly across 12 months. It excludes taxes, deductions, bonus vesting, equity, insurance, employment restrictions and market conditions. For deferred or repayable bonuses, enter 0 and analyse them separately. Inputs are your assumptions.",
+    "03 / 原始证据与使用边界": "03 / Sources and limits",
+    "作者：": "By ",
+    "AI 酋长 Andy": "Andy",
+    "。新页面版本日期：2026-11-23。下列研究在原项目的核验记录日期为": ". Updated 23 November 2026. Original research date ",
+    "；该日期不代表今日重新确认政策或薪酬行情。": ". Check current rules and market conditions separately.",
+    "国家统计局：2025年城镇单位就业人员年平均工资情况": "National Bureau of Statistics · 2025 urban pay",
+    "（2026-05-15）；统计均值不能作为个人Offer预测。": " (15 May 2026). Averages cannot determine an individual offer.",
+    "劳动合同法官方文本": "Labour Contract Law",
+    "；个案离职、保密及限制请核对现行条文及本地适用。": ". Check current terms and local rules for individual cases.",
+    "本项目SOURCES.md：历史核验日、证据与适用范围": "Source history and limitations",
+    "证据源页面": "Evidence library",
+    "AI 酋长 Andy · 星觉科技": "Andy · 星觉科技",
+    "个人微信": "WeChat",
+    "复制微信号": "Copy ID",
+    "个人官网": "Personal site",
+    "公司官网": "Company site",
+    "职业与AI咨询服务": "Career and AI coaching",
+    "开源项目": "GitHub",
+    "免费指南不要求留资，不承诺Offer、涨薪结果；咨询自愿。": "Free to use without registration. No job or pay outcome is guaranteed.",
+    "请先填写完整数据": "Complete all required fields.",
+    "空窗月数请填 0 到 12 的整数": "Enter a whole number of months from 0 to 12.",
+    "持续年度增量不为正，按此假设无法靠现金差额收回成本": "With no positive annual increase, the remaining costs cannot be recovered.",
+    "已复制": "Copied",
+    "复制失败，请手动选择 AIPMAndy": "Select AIPMAndy and copy it manually.",
+    "现岗位保证年度现金不能为空": "Enter a value for current annual pay.",
+    "现岗位保证年度现金必须是有效的非负数（上限 1000000000）": "Current annual pay must be between 0 and 1,000,000,000.",
+    "新岗位保证年度现金不能为空": "Enter a value for new annual pay.",
+    "新岗位保证年度现金必须是有效的非负数（上限 1000000000）": "New annual pay must be between 0 and 1,000,000,000.",
+    "预计空窗月数不能为空": "Enter a value for months without income.",
+    "预计空窗月数必须是有效的非负数（上限 12）": "Months without income must be between 0 and 12.",
+    "每年额外成本不能为空": "Enter a value for additional annual costs.",
+    "每年额外成本必须是有效的非负数（上限 1000000000）": "Additional annual costs must be between 0 and 1,000,000,000.",
+    "一次性支出不能为空": "Enter a value for one-off costs.",
+    "一次性支出必须是有效的非负数（上限 1000000000）": "One-off costs must be between 0 and 1,000,000,000.",
+    "明确保证且可兑现的签约金不能为空": "Enter a value for signing bonus.",
+    "明确保证且可兑现的签约金必须是有效的非负数（上限 1000000000）": "Signing bonus must be between 0 and 1,000,000,000."
+};
+  const translate = text => {
+    const key = text.trim();
+    if(Object.prototype.hasOwnProperty.call(terms,key)) return text.replace(key,()=>terms[key]);
+    return text
+      .replace(/^(\d+ \/ \d+) 条（最多 100 条）$/, '$1 entries (limit 100)')
+      .replace(/^(\d+ \/ \d+) (已完成|完成)$/, '$1 done')
+      .replace(/ \/ 小时$/, ' per hour')
+      .replace(/^持续年度税前现金差额：/m, 'Annual change before tax  ')
+      .replace(/^第一个12个月相对留任的税前净差额：/m, 'Change in the first year  ')
+      .replace(/^空窗损失与一次性成本减去签约金：/m, 'Lost income and costs less bonus  ')
+      .replace(/^入职后回本周期：(\d+) 个月（整数向上取整）/m, 'Break-even after starting  $1 months (rounded up)')
+      .replace(/持续年度增量不为正，按此假设无法靠现金差额收回成本/g, 'With no positive increase, these costs cannot be recovered.');
+  };
+  function textNode(node) {
+    const el = node.parentElement;
+    if (!el || el.closest('script,style,textarea,svg,[contenteditable],#entries h3,#entries dd:not(:has(a)),#records .record div,#result strong')) return;
+    if (el.closest('#entries article') && !el.matches('button,a,dt')) return;
+    if (document.getElementById('decisionForm') && el.closest('#result')) return;
+    const translated=translate(node.data);
+    if (translated!==node.data) node.data=translated;
+  }
+  function localize(node) {
+    if (node.nodeType===Node.TEXT_NODE) return textNode(node);
+    if (node.nodeType!==Node.ELEMENT_NODE) return;
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) textNode(walker.currentNode);
+    for (const el of [node,...node.querySelectorAll('[aria-label],[placeholder],[title]')]) {
+      if (el.closest('#records,#entries')) continue;
+      for (const attr of ['aria-label','placeholder','title']) {
+        const value=el.getAttribute(attr);
+        if (value) el.setAttribute(attr,translate(value));
+      }
+    }
+  }
+  localize(document.body);
+  new MutationObserver(records=>{
+    for(const r of records) {
+      if(r.type==='characterData') textNode(r.target);
+      else r.addedNodes.forEach(localize);
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const ref=a.getAttribute('href');
+    if (/^(?:\.\/(?:index\.html)?|index\.html)(#.*)?$/.test(ref)) {
+      const back=new URL('index.html',location.href);
+      back.searchParams.set('lang','en');
+      const topic=params.get('topic');
+      if (topic && /^[a-z0-9-]{1,32}$/.test(topic)) back.searchParams.set('topic',topic);
+      back.hash=a.hash;
+      a.href=back.href;
+    } else if (/^(?:decision|plan)\.html(#.*)?$/.test(ref)) {
+      const path=new URL(a.href);path.searchParams.set('lang','en');a.href=path.href;
+    } else if (/^(?!https?:)[^?#]*\.(?:html|md|pdf)(#.*)?$/.test(ref)) {
+      a.target='_blank';
+      a.rel='noopener';
+      a.title='Original in Chinese · Close the new tab to return';
+    }
+  });
+})();
+
+</script>
 </body></html>

@@ -1,0 +1,31 @@
+<div id="top"></div>
+<a class="jump-link" href="#lead"><span data-en="Skip to main content">跳到主要内容</span></a>
+<header id="mast"><div class="bound">
+  <a class="signature" href="#top"><svg aria-hidden="true" class="" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 6h13m-4-4 4 4-4 4m9 8H8m4 4-4-4 4-4" stroke-width="2.6"/><circle cx="3" cy="18" r="1"/><circle cx="21" cy="6" r="1"/></svg><span data-en="Offer ledger">跳槽账本</span></a>
+  <nav class="desk" aria-label="主导航" data-label-en="Main navigation"><a href="compare.html"><span data-en="Break-even">回本对比</span></a><a href="#tasks"><span data-en="Checklist">行动清单</span></a><a href="read.html"><span data-en="Guide">完整指南</span></a><a href="pdf/how-to-job-hop-and-raise-salary-guide.pdf"><span data-en="PDF">124 页 PDF</span></a></nav>
+  <div class="tools-side">
+    <button id="public-link" type="button" class="share" aria-label="复制分享链接" data-label-en="Share · Copy public link"><svg aria-hidden="true" class="" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 15V3M7 8l5-5 5 5M5 12H3v9h18v-9h-2"/></svg><span data-en="Share">分享</span></button>
+    <button type="button" id="locale" class="language" lang="en" aria-label="EN · Switch to English">EN</button>
+    <button type="button" class="expand" id="show-menu" aria-controls="quick-menu" aria-expanded="false" aria-label="章节菜单" data-label-en="Section menu"><svg aria-hidden="true" class="" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+  <nav id="quick-menu" class="sheet-menu" aria-label="章节导航" data-label-en="Sections" hidden><a href="compare.html"><span data-en="Break-even">回本对比</span></a><a href="#tasks"><span data-en="Checklist">行动清单</span></a><a href="read.html"><span data-en="Guide">完整指南</span></a><a href="pdf/how-to-job-hop-and-raise-salary-guide.pdf"><span data-en="PDF">124 页 PDF</span></a><a href="#support"><span data-en="Contact Andy">联系 Andy</span></a></nav>
+</div></header>
+<main id="main">
+<section id="lead" tabindex="-1"><div class="bound spread"><div><p class="rubric" data-en="OFFER COMPARISON">跳槽涨薪  /  OFFER 对比</p><h1><span data-en="New role.">换一份工作，</span><br><span class="tint" data-en="How much more?">一年多拿多少？</span></h1><p class="intro" data-en="Compare guaranteed pay first. Then factor in a job gap, moving costs and a signing bonus.">先比全年固定现金，再把空窗期、搬家费和签字费放进回本计算器。</p><div class="links-row"><a class="pill-go" href="compare.html" ><span data-en="Estimate break-even">算回本要多久</span><svg aria-hidden="true" class="next-arrow" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="under" href="#calc" ><span data-en="Itemise an offer">拆开一份报价</span></a></div></div><div class="balance"><p class="smallcap" data-en="Change in fixed annual pay · CNY">税前年固定现金差额 · 人民币</p><output id="difference" aria-live="polite">+¥24,000</output>
+<div class="rails"><label><span data-en="Current">现在</span><input type="number" min="0" max="1000000000" step="any" inputmode="decimal" id="gross0" value="180000"></label><div class="rail"><div id="fill0"></div></div><label><span data-en="New role">新工作</span><input type="number" min="0" max="1000000000" step="any" inputmode="decimal" id="gross1" value="204000"></label><div class="rail"><div id="fill1"></div></div></div><div class="cash-note"><p class="smallcap" data-en="Example figures. Enter guaranteed annual cash only.">示例金额，可修改。只填保证发放的年现金。</p><button type="button" id="clear-cash"><span data-en="Clear">清空</span></button></div></div></div></section>
+<aside id="support" aria-label="联系与项目" data-label-en="Author and project"><div class="bound">
+ <div class="address"><a href="https://metaver.vip/services"><span data-en="Ask Andy">咨询 Andy</span></a><span><span data-en="WeChat">微信</span> AIPMAndy</span><button id="copy-handle" type="button"><span data-en="Copy ID">复制微信号</span></button></div>
+ <div class="contacts">
+  <a href="https://x.com/AIPMAndy">X @AIPMAndy</a>
+  <a href="https://metaver.vip/"><span data-en="Personal site">个人官网</span></a><a href="https://www.a6no1.cn/"><span data-en="Company site">公司官网</span></a>
+  <a href="https://github.com/AIPMAndy/how-to-job-hop-and-raise-salary">GitHub</a>
+ </div>
+ <small class="en-hint" id="en-hint" lang="en" hidden>Longer readings, original exercises and downloads are in Chinese.</small>
+</div></aside>
+<dialog id="manual" aria-labelledby="manual-title">
+ <h2 id="manual-title" data-en="Select the text and copy it manually">请选中文字，手动复制</h2>
+ <textarea id="manual-text" readonly aria-labelledby="manual-title"></textarea>
+ <button type="button" id="manual-close"><span data-en="Close">关闭</span></button>
+</dialog>
+<div class="notice-pop" id="copied" role="status" aria-live="polite"></div>
+<a href="#top" class="return-link" id="return-link" aria-label="返回顶部" data-label-en="Back to top" hidden><svg aria-hidden="true" class="" viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a>

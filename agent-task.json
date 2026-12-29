@@ -1,0 +1,59 @@
+{
+  "product": "how-to-job-hop-and-raise-salary",
+  "page": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/#task-example",
+  "tool": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/#lead",
+  "mode": "Public read-only example. Read this file without executing code. The web tool uses JavaScript. Do not submit anything or provide personal information.",
+  "question": {
+    "zh-CN": "从 18 万跳到 20.4 万，固定年薪增加多少？",
+    "en": "How much more is ¥204,000 a year than ¥180,000?"
+  },
+  "answer": {
+    "zh-CN": "按两份报价中都能确认的税前年现金计算，204,000 − 180,000 = 24,000 元。这个差额没有扣除搬家或通勤成本。",
+    "en": "Compare guaranteed annual cash before tax. ¥204,000 − ¥180,000 = ¥24,000 more per year, before relocation or commuting costs."
+  },
+  "inputs": "分别输入原有和新岗位的税前年现金，统一人民币元，每项为 0 至 1000000000 的有限数。",
+  "example": {
+    "input": {
+      "#gross0": 180000,
+      "#gross1": 204000
+    },
+    "output": {
+      "currency": "CNY",
+      "annualDelta": 24000,
+      "display": "+¥24,000"
+    }
+  },
+  "result_selector": "#difference",
+  "method": "新岗位的确定年现金减去原岗位的确定年现金。",
+  "if_invalid": {
+    "condition": "有一项空白、为负或超限",
+    "recovery": "填完整两项，月薪先换成同口径年薪。未确认的金额留待核实。"
+  },
+  "limits": {
+    "zh-CN": "不含一次性签字费、未确定奖金或股权。",
+    "en": "Exclude signing bonuses, unconfirmed variable pay and equity."
+  },
+  "next": {
+    "zh-CN": "再用详细对比表单列一次性支出，检查第一年的实际差额。",
+    "en": "Use the detailed comparison to account for one-off costs in year one."
+  },
+  "action": {
+    "zh-CN": "试算年薪差额",
+    "en": "Compare annual cash"
+  },
+  "sources": [
+    {
+      "title": "谈薪指南",
+      "url": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/guides/05-negotiate.html"
+    },
+    {
+      "title": "谈薪章节原文",
+      "url": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/guides/05-negotiate.md"
+    },
+    {
+      "title": "差额计算逻辑",
+      "url": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/assets/app.js"
+    }
+  ],
+  "next_url": "https://aipmandy.github.io/how-to-job-hop-and-raise-salary/compare.html"
+}

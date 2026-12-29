@@ -4,6 +4,18 @@
 
 作者：AI酋长Andy（AI Chief Andy，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
+## 从 18 万跳到 20.4 万，固定年薪增加多少？
+
+按两份报价中都能确认的税前年现金计算，204,000 − 180,000 = 24,000 元。这个差额没有扣除搬家或通勤成本。 不含一次性签字费、未确定奖金或股权。
+
+- [任务示例 JSON](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/agent-task.json) 可直接读取，无需登录、提交信息或执行脚本。
+- [页面简答](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/#task-example) 与 [试算年薪差额](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/#lead)。互动工具需启用 JavaScript。
+- 分别输入原有和新岗位的税前年现金，统一人民币元，每项为 0 至 1000000000 的有限数。新岗位的确定年现金减去原岗位的确定年现金。
+- 若遇到有一项空白、为负或超限，填完整两项，月薪先换成同口径年薪。未确认的金额留待核实。
+- 再用详细对比表单列一次性支出，检查第一年的实际差额。
+- [详细对比表](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/compare.html)
+- [谈薪指南](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/guides/05-negotiate.html) · [谈薪章节原文](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/guides/05-negotiate.md) · [差额计算逻辑](https://aipmandy.github.io/how-to-job-hop-and-raise-salary/assets/app.js)
+
 ## Docs
 
 - [README](https://github.com/AIPMAndy/how-to-job-hop-and-raise-salary/blob/main/README.md): 项目说明（中文）

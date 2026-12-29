@@ -3,6 +3,7 @@
 """从任务单一JSON数据源生成离线互动首页。开发时先修改data/tasks.json。"""
 from pathlib import Path
 import json, html
+from reader_meta import reader_html
 
 AUTHOR_LINK = '<a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">Andy个人官网 ↗</a>'
 AUTHOR_CONTACT = '求职、职业发展及 AI 应用等相关咨询，可自愿联系微信 <strong>AIPMAndy</strong> · <a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">Andy个人官网 ↗</a>。免费攻略可独立使用，咨询不承诺录用或涨薪结果。'
@@ -73,10 +74,10 @@ def main():
             source=(here/'guides'/f'{code}.md').read_text(encoding='utf-8')
             rendered=markdown(source)
             htmlpage=f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{html.escape(ch["title"],quote=True)}的完整免费职业实操指南"><title>{html.escape(ch["title"])} | {html.escape(title)}</title><style>{reading_css}</style></head><body><nav><a href="../index.html">互动任务</a><a href="../read.html">全部章节</a><a href="../evidence/index.html">证据资料库</a><a href="../README.md">GitHub README</a>{AUTHOR_LINK}</nav><article>{rendered}</article><footer>{AUTHOR_CONTACT}<p>免费开源指南｜2026-10-12核验关键来源｜个人经历与公司资料请保密｜不承诺晋升或录用</p></footer></body></html>'
-            (here/'guides'/f'{code}.html').write_text(htmlpage,encoding='utf-8')
+            (here/'guides'/f'{code}.html').write_text(reader_html(htmlpage, f"guides/{code}.html"),encoding='utf-8')
         cards=''.join(f'<a class="ch" href="guides/{ch["code"]}.html"><small>第{i:02}章</small><strong>{html.escape(ch["title"])}</strong><p>{html.escape(ch["description"])}</p></a>' for i,ch in enumerate(data['chapters']))
         read=f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}｜阅读全部章节</title><style>{reading_css}.chapters{{display:grid;grid-template-columns:1fr 1fr;gap:13px}}a.ch{{border:1px solid #e3e7ed;border-radius:12px;padding:18px;text-decoration:none;color:#1d2939}}a.ch:hover{{border-color:#427be1;background:#f7faff}}a.ch strong{{display:block;font-size:17px}}a.ch p{{color:#687589;font-size:13px;margin:5px 0}}a.ch small{{color:#427be1}}@media(max-width:650px){{.chapters{{grid-template-columns:1fr}}}}</style></head><body><nav><a href="index.html">互动首页</a><a href="evidence/index.html">证据资料库</a><a href="https://github.com/AIPMAndy/{slug}" rel="noopener noreferrer">仓库主页</a>{AUTHOR_LINK}</nav><article><h1>{html.escape(title)}</h1><p>选你最需要的一章。全部内容静态HTML，离线可读，无须登录或第三方插件。</p><div class="chapters">{cards}</div></article><footer>{AUTHOR_CONTACT}</footer></body></html>'
-        (here/'read.html').write_text(read,encoding='utf-8')
+        (here/'read.html').write_text(reader_html(read, "read.html"),encoding='utf-8')
     else:
         print('mistune not installed: keeping existing chapter HTML, install optional "mistune>=3,<4" to regenerate them')
 
@@ -92,7 +93,7 @@ def main():
             ecards.append(f'<section class="card evidence"><span class="kind">{v("source_type")} · {v("evidence_id")}</span><h2>{v("title")}</h2><dl><dt>原始样本与范围</dt><dd>{v("sample_or_scope")}</dd><dt>研究或法规实际证明</dt><dd>{v("observed_result")}</dd><dt>不可以外推的地方</dt><dd class="warn">{v("limitation")}</dd><dt>读者该做什么</dt><dd>{v("reader_action")}</dd></dl><a class="link" href="{html.escape(source["original_url"],quote=True)}" rel="noopener noreferrer" target="_blank">核对原始研究 / 官方文件 ↗</a></section>')
         evcss="body{margin:0;background:#f6f7fb;color:#182338;font:15px/1.75 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:1050px;margin:auto;padding:24px 18px 80px}.hero{border-radius:23px;background:#101b2d;color:#f6faff;padding:36px 40px}.hero h1{font-size:33px;margin:0 0 10px}.hero p{max-width:760px;color:#ccd8e9}a{color:#2963d4}.hero a{color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}.card{background:white;border-radius:17px;padding:24px;border:1px solid #e2e7f0}.card h2{font-size:19px;margin:7px 0 15px}.kind{font-size:12px;color:#3165ae;font-weight:700}dt{font-weight:700;color:#354966;margin-top:11px;font-size:13px}dd{margin:3px 0 9px;font-size:14px}.warn{color:#9b513e}.link{display:inline-block;padding-top:9px;font-weight:700}footer{color:#6a788b;font-size:12px;margin-top:24px}@media(max-width:670px){.grid{grid-template-columns:1fr}.hero{padding:25px 22px}.hero h1{font-size:26px}.card{padding:19px}}"
         evpage='<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>真实研究证据库 · '+html.escape(title)+'</title><style>'+evcss+'</style></head><body><main><header class="hero"><nav aria-label="主要导航"><a href="../index.html">← 返回互动首页</a> · <a href="../read.html">阅读完整章节</a> · '+AUTHOR_LINK+'</nav><h1>真实研究与原始证据库</h1><p>'+str(len(records))+'条资料，逐条注明原始样本、实际结论、适用边界和可执行行动。原始来源由出版机构提供；不保证求职与晋升结果。更新日期：2026-10-12。</p></header><div class="grid">'+''.join(ecards)+'</div><footer>'+AUTHOR_CONTACT+'<p>本站仅对外链接官方/原始出处；数据与职位可能更新，不采集用户输入。</p></footer></main></body></html>'
-        (here/'evidence/index.html').write_text(evpage,encoding='utf-8')
+        (here/'evidence/index.html').write_text(reader_html(evpage, "evidence/index.html"),encoding='utf-8')
     print('generated index.html with',len(data['tasks']),'tasks')
 
 if __name__=='__main__':main()

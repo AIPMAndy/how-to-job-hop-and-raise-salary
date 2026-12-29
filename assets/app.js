@@ -98,11 +98,145 @@
       url.searchParams.set('lang',t('zh','en'));
       copy(url.href, ()=>t('已复制公开链接，不含个人记录','Public link copied. Your records stay private.'),by('public-link'));
     };
+    let refreshPractice;
+    // Drafts are never persisted. Only the public exercise and language may enter a link.
+    function mountPractice(config) {
+      const box=by('practice-note'), fields=[by('note-left'),by('note-right')];
+      const labels=fields.map(el=>by(el.id+'-label'));
+      const drafts=new Map(), question=by('note-question'), when=by('note-window');
+      const money=config.mode==='quote'?[by('rate0'),by('rate1')]:config.mode==='compare'?[by('gross0'),by('gross1')]:[];
+      const topic=()=>choices.length?choices[active].dataset.choice:Object.keys(config.cases)[0];
+      const referred=params.get('from')==='exercise';
+      const invalidTopic=pick!==null && !choices.some(item=>item.dataset.choice===pick);
+      const eventName='freekit:practice';
+      const source=referred&&!invalidTopic?'exercise':document.referrer?'referral':'direct';
+      function signal(action) {
+        window.dispatchEvent(new CustomEvent(eventName,{detail:{guide:config.site,action,source}}));
+      }
+      let current='',ready=false,numberError=null;
+      const complete=new Set();
+      const result=by('note-preview'), feedback=by('practice-feedback'), response=by('note-response');
+      const output=(a,b)=>{
+        const text=(z,e)=>t(z,e).replace(/\{([ab])\}/g,(_,key)=>key==='a'?a:b);
+        if (money.length) {
+          numberError=money.find(el=>el.value.trim()===''||!el.validity.valid);
+          if (numberError) return t('请先在上面补齐两项有效数字。','Check both numbers in the calculator above.');
+          return t('税前保证年现金（人民币）','Guaranteed annual cash (CNY)')+'\n'+
+            money[0].value+' → '+money[1].value+'  ('+by('difference').textContent.trim()+')\n\n'+
+            text('待确认的待遇\n{a}\n\n接受前先核实\n{b}','Unconfirmed term\n{a}\n\nBefore accepting\n{b}');
+        }
+        return labels[0].textContent+'\n'+a+'\n\n'+labels[1].textContent+'\n'+b;
+      };
+      function draw(){
+        const values=fields.map((el,j)=>el.value.trim()||'〔'+labels[j].textContent+'〕');
+        const draft=output(...values);
+        const example=money.length&&!numberError&&money.every(el=>el.valueAsNumber===Number(el.defaultValue));
+        const sampleLabel=config.mode==='quote'?'Example figures':t('示例金额','Example figures');
+        result.textContent=(example?'['+sampleLabel+']\n\n':'')+draft;
+        result.lang=config.mode==='quote'&&!numberError?'en':root.lang;
+        ready=!numberError&&fields.every(el=>el.value.trim());
+        by('note-state').textContent=example?t('示例金额','Example'):ready?t('已填好','Ready'):t('预览','Preview');
+        if(ready&&box.open&&!complete.has(current)){
+          complete.add(current);signal('draft_ready');
+        }
+      }
+      function sync(){
+        const next=topic(), recipe=config.cases[next];
+        if(current!==next){
+          if(current)drafts.set(current,fields.map(el=>el.value));
+          current=next;
+          fields.forEach((el,j)=>{el.value=drafts.get(next)?.[j]||'';el.removeAttribute('aria-invalid');});
+        }
+        by('practice-label').textContent=t(config.mode==='compare'?'整理'+recipe[0][0]:'写一份'+recipe[0][0],recipe[0][1]+' · Draft your own');
+        by('practice-hint').textContent=t(...config.purpose);
+        by('note-title').textContent=t(...recipe[0]);
+        labels.forEach((el,j)=>el.textContent=t(...recipe[j+1]));
+        by('note-consult-title').textContent=t('需要反馈？了解','Explore ')+t(...config.service[0]);
+        by('note-scope').textContent=t(...config.service[1]);
+        feedback.textContent=response.textContent='';
+        if(referred){
+          const welcome=by('practice-arrival');
+          welcome.hidden=false;
+          welcome.textContent=invalidTopic?t('原主题已变更，已打开默认练习。可在上方重新选择。','That topic has changed. This is the default exercise. You can choose another one above.'):t('你收到的是空白练习。填入自己的内容，即可复制或下载。','You’ve opened a blank exercise. Add your own details to copy or save a draft.');
+        }
+        draw();
+      }
+
+      const service=by('note-service');
+      service.href='https://metaver.vip/services#'+config.target;
+      service.addEventListener('click',()=>signal('service_open'));
+      box.addEventListener('toggle',()=>{if(box.open)signal('exercise_open');});
+      fields.concat(money).forEach(el=>el.addEventListener('input',()=>{
+        if(fields.includes(el)&&el.value.trim())el.removeAttribute('aria-invalid');
+        feedback.textContent='';
+        draw();
+      }));
+      by('clear-cash')?.addEventListener('click',()=>queueMicrotask(draw));
+      function validate(){
+        draw();
+        fields.forEach(el=>el.setAttribute('aria-invalid',String(!el.value.trim())));
+        const missing=fields.find(el=>!el.value.trim());
+        if(!ready){
+          feedback.textContent=numberError?result.textContent:t('请补齐两项内容后再带走成稿。','Fill in both fields before copying or saving.');
+          (numberError||missing).focus();
+        }
+        return ready;
+      }
+      async function take(id,value,message,action,area=feedback){
+        const button=by(id);
+        if(button.hasAttribute('aria-busy'))return;
+        area.textContent=t('正在复制…','Copying…');
+        await copy(value,()=>message,button);
+        if(by('manual').open){
+          area.textContent=t('自动复制未获允许，请在弹窗中手动复制。','Clipboard unavailable. Select and copy the text manually.');
+        }else{
+          area.textContent=message;signal(action);
+        }
+      }
+      by('note-copy').onclick=()=>{if(validate())take('note-copy',result.textContent,t('成稿已复制，可粘贴后再编辑。','Draft copied. You can edit it after pasting.'),'draft_copied');};
+      by('note-save').onclick=()=>{
+        if(!validate())return;
+        try{
+          const a=document.createElement('a');
+          a.href=URL.createObjectURL(new Blob([result.textContent+'\n'],{type:'text/plain;charset=utf-8'}));
+          a.download=config.site+'-'+current+'.txt';
+          document.body.append(a);a.click();a.remove();
+          setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+          feedback.textContent=t('已请求下载。若未保存，请复制成稿。','Download requested. You can copy the draft if it doesn’t save.');
+          signal('download_requested');
+        }catch{feedback.textContent=t('此处无法下载，请复制成稿。','Download unavailable. Copy the draft instead.');}
+      };
+      by('note-share').onclick=()=>{
+        const url=new URL(canonical);
+        if(choices.length)url.searchParams.set('topic',current);
+        url.searchParams.set('lang',t('zh','en'));
+        url.searchParams.set('from','exercise');url.hash='practice-note';
+        take('note-share',url.href,t('已复制空白练习链接，不含填写内容。','Blank exercise link copied. Your entries stay private.'),'blank_link_copied');
+      };
+      by('note-consult').addEventListener('toggle',e=>{if(e.target.open)signal('coaching_details');});
+      by('note-id').onclick=()=>take('note-id','AIPMAndy',t('已复制微信号 AIPMAndy。','Copied WeChat ID AIPMAndy.'),'wechat_copied',response);
+      [question,when].forEach(el=>el.addEventListener('input',()=>{el.removeAttribute('aria-invalid');response.textContent='';}));
+      by('note-pitch').onclick=()=>{
+        const empty=[question,when].find(el=>!el.value.trim());
+        if(empty){
+          response.textContent=empty===question?t('请写下想请教的具体问题。','Please add your question.'):t('请选择期望时间。','Choose a timeframe.');
+          empty.setAttribute('aria-invalid','true');empty.focus();return;
+        }
+        const pitch=t('Andy 你好，我想了解','Hi Andy, I’m interested in ')+t(...config.service[0])+t('。','. ')+
+          '\n'+question.value.trim()+'\n'+t('期望时间为','Preferred timing is ')+when.selectedOptions[0].textContent+
+          '\n'+t('请介绍服务方式、费用和可约时间。','Could you share the format, fee and availability?');
+        take('note-pitch',pitch,t('已复制，尚未发送。可自行粘贴到微信。','Copied, not sent. Paste into WeChat if you wish.'),'inquiry_copied',response);
+      };
+      if(location.hash==='#practice-note')box.open=true;
+      return sync;
+    }
+
     function choose(n) {
       active=(n + choices.length) % choices.length;
       choices.forEach((b,i) => b.setAttribute('aria-pressed', String(i===active)));
       all('#lead [data-panel]').forEach((p,i) => {p.hidden=i!==active;});
       update();
+      refreshPractice?.();
     }
     choices.forEach((b,i) => b.addEventListener('click', () => choose(i)));
     const change = node => node.dispatchEvent(new Event('change',{bubbles:true}));
@@ -517,7 +651,7 @@
     window.guideTerm = s => english ? lookup(s) : s;
     function translateNode(node){
       const parent=node.parentElement;
-      if(!parent || parent.closest('script,style,textarea,svg,#lead,#mast,#support,#manual,.notice-pop,[data-en],[contenteditable]')) return;
+      if(!parent || parent.closest('script,style,textarea,svg,#lead,#mast,#support,#practice-note,#manual,.notice-pop,[data-en],[contenteditable]')) return;
       if(parent.closest('#jobRows td') && !parent.matches('option,button') && !parent.hasAttribute('colspan')) return;
       if(original.has(node)){
         const [zh,en]=original.get(node);
@@ -570,11 +704,11 @@
         scope.querySelectorAll('a[href]').forEach(setReadingLink);
       }
       if(scope.nodeType===3) return translateNode(scope);
-      if(scope.nodeType!==1 || scope.matches('script,style,textarea,svg,#lead,#mast,#support,#manual,[data-en]'))return;
+      if(scope.nodeType!==1 || scope.matches('script,style,textarea,svg,#lead,#mast,#support,#practice-note,#manual,[data-en]'))return;
       const nodes=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);
       while(nodes.nextNode())translateNode(nodes.currentNode);
       for (const el of [scope,...scope.querySelectorAll('[placeholder],[aria-label]')]) {
-        if (el.closest('#lead,#mast,#support,#manual,[data-label-en]'))continue;
+        if (el.closest('#lead,#mast,#support,#practice-note,#manual,[data-label-en]'))continue;
         for(const attr of ['placeholder','aria-label']) {
           if (!el.hasAttribute(attr)) continue;
           const key='data-original-'+attr;
@@ -614,7 +748,7 @@
       });
       by('en-hint').hidden=!english;
       if (choices.length) choose(active);
-      else update();
+      else { update(); refreshPractice(); }
       by('en-hint').textContent="Chinese originals open in a new tab. Close that tab to return to this exercise.";
       localizeReader(document.body);
     }
@@ -628,6 +762,41 @@
       }
       applyLanguage();
     };
+    refreshPractice=mountPractice({
+      "cases": {
+        "compare": [
+          [
+            "两份薪酬的核对单",
+            "Offer comparison note"
+          ],
+          [
+            "还没写清的待遇条件",
+            "Unconfirmed term"
+          ],
+          [
+            "接受前要向谁核实什么",
+            "Question and contact before accepting"
+          ]
+        ]
+      },
+      "site": "how-to-job-hop-and-raise-salary",
+      "purpose": [
+        "按保证年现金对齐口径",
+        "Compare guaranteed annual cash"
+      ],
+      "service": [
+        [
+          "求职陪跑",
+          "Job search coaching"
+        ],
+        [
+          "需要他人反馈？可了解如何梳理目标岗位、项目经历和面试表达。",
+          "Get feedback on role fit, project evidence and interview answers."
+        ]
+      ],
+      "target": "career",
+      "mode": "compare"
+    });
     applyLanguage();
   };
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});

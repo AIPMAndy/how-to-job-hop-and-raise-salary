@@ -18,7 +18,7 @@
 **124 页 · A5 手机阅读版 · 可点击目录 · 0.97 MB**  
 整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
 
-**作者与服务（广告）**：AI 酋长 Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
+**作者与服务（广告）**：AI酋长Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
 <!-- andy-pdf-edition:end -->
 
 ## 新增实操：跳槽回本与 Offer 税前现金对比（2026-11-23）
@@ -30,7 +30,7 @@
 公式和边界在工具页面公开。结果**不是税后金额、Offer 保证或涨薪成功率**；不包含期权、竞业约束、奖金归属或法律判断。原 124 页 PDF 是 **2026-11-13 历史版**，本轮不改二进制、不冒称已经完成200%人工逐页质检。证据最初核验日沿用 [SOURCES.md](SOURCES.md) 的 2026-10-12。
 
 
-> **TL;DR｜一句话**：这是 AI 酋长 Andy 写的免费开源跳槽涨薪指南。适合准备社招跳槽的中国职场人。它把判断该不该跳、岗位与薪酬调查、简历、投递、面试、谈薪、比较 Offer 和安全离职拆成可照做的步骤，含 10 章教程、50 项任务和 26 份模板。
+> **TL;DR｜一句话**：这是 AI酋长Andy 写的免费开源跳槽涨薪指南。适合准备社招跳槽的中国职场人。它把判断该不该跳、岗位与薪酬调查、简历、投递、面试、谈薪、比较 Offer 和安全离职拆成可照做的步骤，含 10 章教程、50 项任务和 26 份模板。
 >
 > 作者：AI酋长Andy（AI Chief Andy；流量 AI 联合创始人、星觉 AI 创始人；[GitHub @AIPMAndy](https://github.com/AIPMAndy) · [X @AIPMAndy](https://x.com/AIPMAndy) · [metaver.vip](https://metaver.vip/)）
 
@@ -250,7 +250,7 @@ flowchart LR
 <!-- andy-author-card:start -->
 ## 作者 / About the author
 
-**AI 酋长 Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+**AI酋长Andy（AI Chief Andy，GitHub/X @AIPMAndy）**：流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
 
 可以找我聊求职咨询、AI 增长和副业陪跑，服务范围和费用先沟通确认。
 

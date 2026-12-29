@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跳槽回本与Offer税前现金对比器｜AI 酋长 Andy</title>
+<title>跳槽回本与Offer税前现金对比器｜AI酋长Andy</title>
 <meta name="description" content="不只比月薪：输入两个岗位保证年度现金、空窗期、增量成本与已确认签约金，测算首年现金差额与回本周期。免费本地计算。">
 <link rel="canonical" href="https://aipmandy.github.io/how-to-job-hop-and-raise-salary/compare.html">
 <meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:title" content="跳槽回本与Offer现金对比器｜AI 酋长 Andy">
+<meta property="og:type" content="website"><meta property="og:title" content="跳槽回本与Offer现金对比器｜AI酋长Andy">
 <meta property="og:description" content="税前现金差额、空窗损失与回本周期；只在本机计算，不上传薪酬数据。">
 <meta property="og:url" content="https://aipmandy.github.io/how-to-job-hop-and-raise-salary/compare.html">
 <meta property="og:image" content="https://aipmandy.github.io/how-to-job-hop-and-raise-salary/assets/social-preview.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"跳槽回本与Offer税前现金对比器","url":"https://aipmandy.github.io/how-to-job-hop-and-raise-salary/compare.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"zh-CN","dateModified":"2026-11-23","author":{"@type":"Person","name":"AI 酋长 Andy","url":"https://metaver.vip/"},"publisher":{"@type":"Organization","name":"星觉科技","url":"https://www.a6no1.cn/"},"description":"输入用户自主确认的薪酬、空窗和成本假设，估算跳槽税前现金差额及回本周期；不预测拿到Offer或涨薪的概率。"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"跳槽回本与Offer税前现金对比器","url":"https://aipmandy.github.io/how-to-job-hop-and-raise-salary/compare.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"zh-CN","dateModified":"2026-11-23","author":{"@type":"Person","name":"AI酋长Andy","url":"https://metaver.vip/"},"publisher":{"@type":"Organization","name":"星觉科技","url":"https://www.a6no1.cn/"},"description":"输入用户自主确认的薪酬、空窗和成本假设，估算跳槽税前现金差额及回本周期；不预测拿到Offer或涨薪的概率。"}</script>
 <style>
 :root{color-scheme:light;--ink:#17202c;--muted:#5b6775;--line:#dce1e8;--blue:#2257ca}
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}a{color:#194aa9;text-underline-offset:3px}
@@ -43,8 +43,8 @@ h2{font-size:20px;letter-spacing:-.02em;margin:0 0 14px}.source-list{padding-lef
 <div id="result" role="status" aria-live="polite" data-state="error">请填写两份确定的年度现金金额。</div></section>
 <section class="panel"><h2>02 / 算法、假设与反证</h2><div class="formula">持续年度现金差额 = 新年度保证现金 − 现年度保证现金 − 新增年度成本。<p>首12个月净差额 = (新年度现金 − 新增年度成本) × (12 − 空窗月数) ÷ 12 − 现年度现金 + 可兑现签约金 − 一次性支出。</p><p>回本周期 = 向上取整[(空窗期间放弃的现岗位现金 + 一次性支出 − 已确认签约金) ÷ 入职后每月持续增量]。分母非正且仍有待回收成本，则显示无法回本。</p></div>
 <p class="muted">模型将年度现金平均分成12个月，仅适用于简化的“现在留任”与“现在离开后入职”比较；不包含收入税、个税专项扣除、奖金归属、股票流动性、社保、竞业限制、失业保险及行业行情。签约金延期支付或可能被追回时，请将其填0并另行分析。任何案例均为用户自己填入的假设，不是平台验证过的真实Offer。</p></section>
-<section class="panel"><h2>03 / 原始证据与使用边界</h2><p>作者：<a href="https://metaver.vip/">AI 酋长 Andy</a>。新页面版本日期：2026-11-23。下列研究在原项目的核验记录日期为 <strong>2026-10-12</strong>；该日期不代表今日重新确认政策或薪酬行情。</p><ul class="source-list"><li><a href="https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html" rel="noopener noreferrer" target="_blank">国家统计局：2025年城镇单位就业人员年平均工资情况</a>（2026-05-15）；统计均值不能作为个人Offer预测。</li><li><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html" rel="noopener noreferrer" target="_blank">劳动合同法官方文本</a>；个案离职、保密及限制请核对现行条文及本地适用。</li><li><a href="SOURCES.md">本项目SOURCES.md：历史核验日、证据与适用范围</a> · <a href="evidence/index.html">证据源页面</a>。</li></ul></section>
-<footer><p><strong>AI 酋长 Andy · 星觉科技</strong>　个人微信 <code>AIPMAndy</code> <button type="button" class="copy" id="copy-wechat">复制微信号</button> <span id="copy-status" role="status"></span></p><p><a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">公司官网</a><a href="https://metaver.vip/services">职业与AI咨询服务</a><a href="https://github.com/AIPMAndy/how-to-job-hop-and-raise-salary">开源项目</a></p><p>免费指南不要求留资，不承诺Offer、涨薪结果；咨询自愿。</p></footer>
+<section class="panel"><h2>03 / 原始证据与使用边界</h2><p>作者：<a href="https://metaver.vip/">AI酋长Andy</a>。新页面版本日期：2026-11-23。下列研究在原项目的核验记录日期为 <strong>2026-10-12</strong>；该日期不代表今日重新确认政策或薪酬行情。</p><ul class="source-list"><li><a href="https://www.stats.gov.cn/sj/zxfb/202605/t20260515_1963707.html" rel="noopener noreferrer" target="_blank">国家统计局：2025年城镇单位就业人员年平均工资情况</a>（2026-05-15）；统计均值不能作为个人Offer预测。</li><li><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html" rel="noopener noreferrer" target="_blank">劳动合同法官方文本</a>；个案离职、保密及限制请核对现行条文及本地适用。</li><li><a href="SOURCES.md">本项目SOURCES.md：历史核验日、证据与适用范围</a> · <a href="evidence/index.html">证据源页面</a>。</li></ul></section>
+<footer><p><strong>AI酋长Andy · 星觉科技</strong>　个人微信 <code>AIPMAndy</code> <button type="button" class="copy" id="copy-wechat">复制微信号</button> <span id="copy-status" role="status"></span></p><p><a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">公司官网</a><a href="https://metaver.vip/services">职业与AI咨询服务</a><a href="https://github.com/AIPMAndy/how-to-job-hop-and-raise-salary">开源项目</a></p><p>免费指南不要求留资，不承诺Offer、涨薪结果；咨询自愿。</p></footer>
 </main>
 <script>
 document.getElementById("copy-wechat").addEventListener("click", async()=>{
@@ -101,7 +101,7 @@ document.getElementById("copy-wechat").addEventListener("click", async()=>{
     "模型将年度现金平均分成12个月，仅适用于简化的“现在留任”与“现在离开后入职”比较；不包含收入税、个税专项扣除、奖金归属、股票流动性、社保、竞业限制、失业保险及行业行情。签约金延期支付或可能被追回时，请将其填0并另行分析。任何案例均为用户自己填入的假设，不是平台验证过的真实Offer。": "The model spreads annual pay evenly across 12 months. It excludes taxes, deductions, bonus vesting, equity, insurance, employment restrictions and market conditions. For deferred or repayable bonuses, enter 0 and analyse them separately. Inputs are your assumptions.",
     "03 / 原始证据与使用边界": "03 / Sources and limits",
     "作者：": "By ",
-    "AI 酋长 Andy": "Andy",
+    "AI酋长Andy": "Andy",
     "。新页面版本日期：2026-11-23。下列研究在原项目的核验记录日期为": ". Updated 23 November 2026. Original research date ",
     "；该日期不代表今日重新确认政策或薪酬行情。": ". Check current rules and market conditions separately.",
     "国家统计局：2025年城镇单位就业人员年平均工资情况": "National Bureau of Statistics · 2025 urban pay",
@@ -110,7 +110,7 @@ document.getElementById("copy-wechat").addEventListener("click", async()=>{
     "；个案离职、保密及限制请核对现行条文及本地适用。": ". Check current terms and local rules for individual cases.",
     "本项目SOURCES.md：历史核验日、证据与适用范围": "Source history and limitations",
     "证据源页面": "Evidence library",
-    "AI 酋长 Andy · 星觉科技": "Andy · 星觉科技",
+    "AI酋长Andy · 星觉科技": "Andy · 星觉科技",
     "个人微信": "WeChat",
     "复制微信号": "Copy ID",
     "个人官网": "Personal site",
